@@ -1,0 +1,6 @@
+{
+  "name": "Revista 3 de 3 | Tuxpan, Veracruz",
+  "description": "Plataforma editorial y nodo estratégico de Tuxpan, Veracruz: turismo costero, negocios e inversión portuaria y bienes raíces ribereños.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
