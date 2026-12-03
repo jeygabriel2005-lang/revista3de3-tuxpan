@@ -6,6 +6,7 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
+    base: './', // <-- Clave para que rutas relativas funcionen en GitHub Pages
     plugins: [
       react(),
       tailwindcss(),
