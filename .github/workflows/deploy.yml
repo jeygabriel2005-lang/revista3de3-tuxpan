@@ -1,9 +1,9 @@
-name: Deploy Revista 3 de 3 to GitHub Pages
+name: Deploy Revista 3 de 3 (Vite + React)
 
 on:
   push:
-    branches: ["main"] # Cambia a "master" si tu rama principal se llama así
-  workflow_dispatch: # Permite ejecutarlo manualmente desde la pestaña Actions
+    branches: ["main"]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -15,40 +15,34 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  build_and_deploy:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      # --- SI TU WEB ES HTML5 / CSS3 / JS PURO (sitio estático en la raíz) ---
-      - name: Setup Pages
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build production bundle
+        run: npm run build
+
+      - name: Setup GitHub Pages
         uses: actions/configure-pages@v5
 
-      - name: Upload artifact
+      - name: Upload dist artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: "." # Si tu web está en una carpeta (ej. "dist" o "docs"), cámbialo aquí
-
-      # --- SI USAS VITE / REACT DE GOOGLE AI STUDIO (descomenta este bloque y borra el de arriba) ---
-      # - name: Setup Node
-      #   uses: actions/setup-node@v4
-      #   with:
-      #     node-version: "20"
-      #     cache: "npm"
-      # - name: Install & Build
-      #   run: |
-      #     npm ci
-      #     npm run build
-      # - name: Setup Pages
-      #   uses: actions/configure-pages@v5
-      # - name: Upload artifact
-      #   uses: actions/upload-pages-artifact@v3
-      #   with:
-      #     path: "./dist"
+          path: "./dist"
 
       - name: Deploy to GitHub Pages
         id: deployment
